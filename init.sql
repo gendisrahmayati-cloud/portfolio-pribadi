@@ -1,0 +1,20 @@
+
+CREATE DATABASE IF NOT EXISTS portfolio;
+
+CREATE USER IF NOT EXISTS 'portfolio'@'localhost'
+IDENTIFIED BY 'portfolio123';
+
+GRANT ALL PRIVILEGES ON portfolio.*
+TO 'portfolio'@'localhost';
+
+FLUSH PRIVILEGES;
+
+USE portfolio;
+
+CREATE TABLE IF NOT EXISTS pesan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    pesan TEXT NOT NULL,
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
